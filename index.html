@@ -612,7 +612,7 @@ function renderStage(keep){
  if(g.phase==='mem'){timerStart(MEMTIME,()=>go('q'))}
  else if(g.phase==='q'){if(keep)paintTimer();else timerStart(g.time,()=>answer(null,true))}
  else timerStop();
- if(g.phase==='q'&&c.type==='bild'){const i=$('#bguess');if(i&&!keep)setTimeout(()=>i.focus(),50)}
+ if(g.phase==='q'&&c.type==='bild'){const i=$('#bguess');if(i&&!keep&&!window.matchMedia('(max-width:640px)').matches)setTimeout(()=>i.focus(),50)}
  if(g.phase==='q'&&c.type==='schaetz'){const i=$('#guess');if(i)setTimeout(()=>i.focus(),50)}
 }
 function renderPanel(){const p=$('#panel');if(p)p.innerHTML=''}
@@ -709,7 +709,7 @@ document.addEventListener('click',e=>{
   case 'guess':answer(null);break;
   case 'bguess':{const i=$('#bguess');if(i&&!i.value.trim()){i.focus();break}answer(null);break}
   case 'allow':{const c=cur(),t=active();if(G.game.phase==='a'&&c.type==='bild'&&c.res[t.id]==='bad'&&c.typed){c.res[t.id]='ok';c.tier=ptsAt(c,c.shown);c.allowed=true;c.timeout=false;renderStage();updateHead()}break}
-  case 'hint':{const c=cur();if(G.game.phase==='q'&&isH(c)&&c.shown<maxS(c)){const bi=$('#bguess'),v=bi?bi.value:'';c.shown++;renderStage(true);const b2=$('#bguess');if(b2){b2.value=v;b2.focus()}}break}
+  case 'hint':{const c=cur();if(G.game.phase==='q'&&isH(c)&&c.shown<maxS(c)){const bi=$('#bguess'),v=bi?bi.value:'';c.shown++;renderStage(true);const b2=$('#bguess');if(b2){b2.value=v;if(!window.matchMedia('(max-width:640px)').matches)b2.focus()}}break}
   case 'ord':{const c=cur(),i=+b.dataset.v;if(G.game.phase==='q'&&c.type==='order'&&!c.seq.includes(i)){c.seq.push(i);if(c.seq.length===c.items.length)answer(null);else renderStage(true)}break}
   case 'ordreset':{const c=cur();if(c.type==='order'){c.seq=[];renderStage(true)}break}
   case 'start':startGame('new');break;
