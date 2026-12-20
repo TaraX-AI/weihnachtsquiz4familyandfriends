@@ -239,6 +239,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .acts.again{justify-content:flex-start;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:.4rem}.agl{font-weight:800;color:#e9dcb8;margin-right:.3rem}
 .lead2{color:#cfd9e6;margin:.4rem 0 .8rem}
 .sessnote{color:#cfd9e6;font-size:.95rem;margin:.6rem 0 0}.linkbtn{background:none;border:0;color:#f5c95a;text-decoration:underline;font:inherit;cursor:pointer;padding:.3rem}
+@media (min-width:900px) and (orientation:landscape){.pic{height:clamp(240px,44vh,520px)}}
 </style>
 
 <script>
@@ -612,7 +613,7 @@ function renderStage(keep){
  if(g.phase==='mem'){timerStart(MEMTIME,()=>go('q'))}
  else if(g.phase==='q'){if(keep)paintTimer();else timerStart(g.time,()=>answer(null,true))}
  else timerStop();
- if(g.phase==='q'&&c.type==='bild'){const i=$('#bguess');if(i&&!keep&&!window.matchMedia('(max-width:640px)').matches)setTimeout(()=>i.focus(),50)}
+ if(g.phase==='q'&&c.type==='bild'){const i=$('#bguess');if(i&&!keep&&!window.matchMedia('(max-width:640px), (pointer:coarse)').matches)setTimeout(()=>i.focus(),50)}
  if(g.phase==='q'&&c.type==='schaetz'){const i=$('#guess');if(i)setTimeout(()=>i.focus(),50)}
 }
 function renderPanel(){const p=$('#panel');if(p)p.innerHTML=''}
@@ -709,7 +710,7 @@ document.addEventListener('click',e=>{
   case 'guess':answer(null);break;
   case 'bguess':{const i=$('#bguess');if(i&&!i.value.trim()){i.focus();break}answer(null);break}
   case 'allow':{const c=cur(),t=active();if(G.game.phase==='a'&&c.type==='bild'&&c.res[t.id]==='bad'&&c.typed){c.res[t.id]='ok';c.tier=ptsAt(c,c.shown);c.allowed=true;c.timeout=false;renderStage();updateHead()}break}
-  case 'hint':{const c=cur();if(G.game.phase==='q'&&isH(c)&&c.shown<maxS(c)){const bi=$('#bguess'),v=bi?bi.value:'';c.shown++;renderStage(true);const b2=$('#bguess');if(b2){b2.value=v;if(!window.matchMedia('(max-width:640px)').matches)b2.focus()}}break}
+  case 'hint':{const c=cur();if(G.game.phase==='q'&&isH(c)&&c.shown<maxS(c)){const bi=$('#bguess'),v=bi?bi.value:'';c.shown++;renderStage(true);const b2=$('#bguess');if(b2){b2.value=v;if(!window.matchMedia('(max-width:640px), (pointer:coarse)').matches)b2.focus()}}break}
   case 'ord':{const c=cur(),i=+b.dataset.v;if(G.game.phase==='q'&&c.type==='order'&&!c.seq.includes(i)){c.seq.push(i);if(c.seq.length===c.items.length)answer(null);else renderStage(true)}break}
   case 'ordreset':{const c=cur();if(c.type==='order'){c.seq=[];renderStage(true)}break}
   case 'start':startGame('new');break;
@@ -729,17 +730,20 @@ document.addEventListener('click',e=>{
 /* ---------- Alles auf einen Blick (Tablet) ---------- */
 function fit(){
  const g=document.querySelector('.game');if(!g)return;
+ if(window.matchMedia('(pointer:coarse)').matches){const a=document.activeElement;if((a&&a.tagName==='INPUT')||(hMax&&innerHeight<hMax*.8))return}
  g.style.zoom='';
  if(innerWidth<700)return;
  const ok=()=>document.documentElement.scrollHeight<=innerHeight+1;
  let z=1;
  while(!ok()&&z>.5){z=Math.round((z-.03)*100)/100;g.style.zoom=z}
 }
+let hMax=0;const hUp=()=>{hMax=Math.max(hMax,innerHeight)};hUp();addEventListener('orientationchange',()=>{hMax=0;setTimeout(hUp,300)});addEventListener('resize',()=>{if(!(document.activeElement&&document.activeElement.tagName==='INPUT'))hUp()});
 let fitQ=0;
 const fitSoon=()=>{if(fitQ)return;fitQ=requestAnimationFrame(()=>{fitQ=0;fit()})};
 new MutationObserver(fitSoon).observe(document.getElementById('app'),{childList:true,subtree:true});
 addEventListener('resize',()=>{const a=document.activeElement;if(a&&a.tagName==='INPUT')return;fitSoon()});
 addEventListener('orientationchange',()=>setTimeout(fitSoon,250));
+addEventListener('focusout',()=>setTimeout(fitSoon,350));
 /* ---------- Schneefall ---------- */
 (function(){
  const cv=$('#snow'),cx=cv.getContext('2d');let W,H,fl=[];
