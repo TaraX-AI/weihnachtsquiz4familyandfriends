@@ -239,7 +239,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .acts.again{justify-content:flex-start;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:.4rem}.agl{font-weight:800;color:#e9dcb8;margin-right:.3rem}
 .lead2{color:#cfd9e6;margin:.4rem 0 .8rem}
 .sessnote{color:#cfd9e6;font-size:.95rem;margin:.6rem 0 0}.linkbtn{background:none;border:0;color:#f5c95a;text-decoration:underline;font:inherit;cursor:pointer;padding:.3rem}
-@media (min-width:900px) and (orientation:landscape){.bildcols{display:grid;grid-template-columns:auto minmax(0,32rem);gap:2.2rem;align-items:start;justify-content:center}.br .right-box .big{font-size:clamp(1.7rem,2.4vw,2.4rem);overflow-wrap:anywhere;line-height:1.1}.bl .pic{height:clamp(240px,57vh,620px);margin:0}.bl .kinote{margin:.4rem 0 0}.br{display:flex;flex-direction:column;gap:.8rem;min-width:0}.br .guessrow.bg input{max-width:100%}}
+@media (min-width:700px) and (orientation:portrait){.bl .pic{height:clamp(260px,40vh,620px)}}
+@media (min-width:900px) and (orientation:landscape){.bildcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,32rem);gap:2.2rem;align-items:start}.bl .pic{justify-content:flex-end}.br .right-box .big{font-size:clamp(1.7rem,2.4vw,2.4rem);overflow-wrap:anywhere;line-height:1.1}.bl .pic{height:clamp(240px,57vh,620px);margin:0}.bl .kinote{margin:.4rem 0 0}.br{display:flex;flex-direction:column;gap:.8rem;min-width:0}.br .guessrow.bg input{max-width:100%}}
+#guess{max-width:22rem;min-width:15rem}#guess::placeholder{font-size:1.55rem;font-weight:400}
 </style>
 
 <script>
@@ -729,10 +731,11 @@ document.addEventListener('click',e=>{
  }
 });
 /* ---------- Alles auf einen Blick (Tablet) ---------- */
+function bildSize(){const p=document.querySelector('.bl .pic');if(!p)return;p.style.height='';if(!window.matchMedia('(min-width:900px) and (orientation:landscape)').matches)return;const svg=p.querySelector('svg');const vb=((svg&&svg.getAttribute('viewBox'))||'').split(/\s+/).map(Number);const ar=vb[2]/vb[3];if(!(ar>0))return;const w=p.parentElement.clientWidth;if(!w)return;p.style.height=Math.max(200,Math.min(innerHeight*.57,w/ar))+'px'}
 function fit(){
  const g=document.querySelector('.game');if(!g)return;
  if(window.matchMedia('(pointer:coarse)').matches){const a=document.activeElement;if((a&&a.tagName==='INPUT')||(hMax&&innerHeight<hMax*.8))return}
- g.style.zoom='';
+ g.style.zoom='';bildSize();
  if(innerWidth<700)return;
  const ok=()=>document.documentElement.scrollHeight<=innerHeight+1;
  let z=1;
