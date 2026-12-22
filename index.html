@@ -239,7 +239,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .acts.again{justify-content:flex-start;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:.4rem}.agl{font-weight:800;color:#e9dcb8;margin-right:.3rem}
 .lead2{color:#cfd9e6;margin:.4rem 0 .8rem}
 .sessnote{color:#cfd9e6;font-size:.95rem;margin:.6rem 0 0}.linkbtn{background:none;border:0;color:#f5c95a;text-decoration:underline;font:inherit;cursor:pointer;padding:.3rem}
-@media (min-width:900px) and (orientation:landscape){.pic{height:clamp(240px,44vh,520px)}}
+@media (min-width:900px) and (orientation:landscape){.bildcols{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.6rem;align-items:start}.bl .pic{height:clamp(240px,57vh,620px);margin:0}.bl .kinote{margin:.4rem 0 0}.br{display:flex;flex-direction:column;gap:.8rem;min-width:0}.br .guessrow.bg input{max-width:100%}}
 </style>
 
 <script>
@@ -576,6 +576,7 @@ function orderHtml(c,mode){
 }
 function whoHtml(){return `<span class="whoP">Dran: ${esc(active().name)}</span>`}
 function parseNum(v){return parseFloat(String(v).trim().replace(',','.'))}
+function bildCols(){const c=$('#card');if(!c||!c.querySelector('.pic'))return;const q=c.querySelector('h2.q');if(!q)return;const W=document.createElement('div'),L=document.createElement('div'),R=document.createElement('div');W.className='bildcols';L.className='bl';R.className='br';[...c.children].forEach(el=>{if(el===q||el.classList.contains('meta')||el.classList.contains('verdict'))return;(el.classList.contains('pic')||el.classList.contains('kinote')?L:R).appendChild(el)});W.append(L,R);c.appendChild(W)}
 function renderStage(keep){
  const g=G.game,c=cur(),card=$('#card'),acts=$('#acts');
  const last=g.idx===g.cards.length-1;
@@ -609,7 +610,7 @@ function renderStage(keep){
   const nx=last?null:parties()[(g.idx+1)%parties().length];
   a=(c.type==='bild'&&r==='bad'&&c.typed&&!c.allowed?'<button class="btn" data-act="allow">Doch richtig – gelten lassen</button>':'')+`<button class="btn primary" data-act="next">${last?'Zur Auswertung':'Weiter: '+esc(nx.name)+' ist dran'}</button>`;
  }
- card.innerHTML=face;acts.innerHTML=a;renderPanel();
+ card.innerHTML=face;bildCols();acts.innerHTML=a;renderPanel();
  if(g.phase==='mem'){timerStart(MEMTIME,()=>go('q'))}
  else if(g.phase==='q'){if(keep)paintTimer();else timerStart(g.time,()=>answer(null,true))}
  else timerStop();
