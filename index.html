@@ -102,6 +102,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .opts.two li{justify-content:center;font:400 clamp(1.5rem,2vw + .8rem,2.4rem) var(--display);min-height:96px}
 .opts li.right{background:#cdeccf;box-shadow:0 0 0 3px var(--fir)}
 .opts li.dim{opacity:.4}
+.ver{margin:.8rem 0 0;text-align:center;font-size:.75rem;opacity:.55;color:#cfe3ee}
 .hint{margin:auto 0 0;font-size:clamp(1rem,.5vw + .85rem,1.25rem);color:#4b5d66;background:#eef3f2;border-radius:14px;padding:.6rem 1rem}
 .timeup{display:none;margin:0;text-align:center;font:400 clamp(1.3rem,1.6vw + .8rem,2rem) var(--display);color:#fff;background:var(--berry);border-radius:14px;padding:.6rem 1rem;animation:beat .8s infinite}
 .card.up .timeup{display:block}.card.up .hint{display:none}
@@ -492,7 +493,7 @@ function renderSetup(){
  <section><h2>Wie viel Zeit pro Frage? <small class="h2hint">(Das ist die Höchstzeit. Früher antworten geht. Danach gilt die Frage als unbeantwortet.)</small></h2><div class="seg five">
   ${[[60,'1 Min.'],[90,'1:30'],[120,'2 Min.'],[150,'2:30'],[180,'3 Min.']].map(([v,t])=>`<button data-act="time" data-v="${v}" aria-pressed="${s.time===v}"><b>${t}</b></button>`).join('')}</div></section>
  ${(G.sess||[]).length?`<p class="sessnote">${G.sess.length} Karten waren in dieser Sitzung schon dran und kommen nicht wieder. <button class="linkbtn" data-act="resetsess">Alle wieder freigeben</button></p>`:''}
- <div class="startrow"><button class="btn primary startbtn" data-act="start"><svg class="hat" viewBox="0 0 90 70" aria-hidden="true"><path d="M8 52C14 22 36 6 66 12C58 20 56 30 62 44Z" fill="#c42a3f" stroke="#7d1423" stroke-width="2.5" stroke-linejoin="round"/><path d="M4 50Q34 62 66 44L70 58Q36 76 6 64Z" fill="#fbf8f1" stroke="#d9d2c3" stroke-width="2"/><circle cx="68" cy="14" r="9" fill="#fbf8f1" stroke="#d9d2c3" stroke-width="2"/></svg>Spiel starten</button>${location.hash==='#pruefen'?`<button class="linkbtn" data-act="list">Alle ${total} Fragen ansehen</button>`:''}</div></main>`;
+ <div class="startrow"><button class="btn primary startbtn" data-act="start"><svg class="hat" viewBox="0 0 90 70" aria-hidden="true"><path d="M8 52C14 22 36 6 66 12C58 20 56 30 62 44Z" fill="#c42a3f" stroke="#7d1423" stroke-width="2.5" stroke-linejoin="round"/><path d="M4 50Q34 62 66 44L70 58Q36 76 6 64Z" fill="#fbf8f1" stroke="#d9d2c3" stroke-width="2"/><circle cx="68" cy="14" r="9" fill="#fbf8f1" stroke="#d9d2c3" stroke-width="2"/></svg>Spiel starten</button>${location.hash==='#pruefen'?`<button class="linkbtn" data-act="list">Alle ${total} Fragen ansehen</button>`:''}</div><p class="ver">Version 1.0 · Stand 25.12.2026 · ${total} Karten</p></main>`;
 }
 function renderList(){
  const blk=(title,arr,f)=>`<h2>${title} (${arr.length})</h2>`+arr.map(f).join('');
